@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "title": "ZeroHeader Enterprise Managed Policy",
+  "description": "Corporate GPO / Intune / MDM policy schema for ZeroHeader MV3 (zero external network egress).",
+  "properties": {
+    "PolicyEnabled": {
+      "type": "boolean",
+      "title": "Enable Enterprise Managed Policy",
+      "description": "When true, managed profiles and domain restrictions are enforced."
+    },
+    "AllowCustomProfiles": {
+      "type": "boolean",
+      "title": "Allow User-Created Local Profiles",
+      "description": "When false, users may only toggle managed corporate profiles."
+    },
+    "AllowImportExport": {
+      "type": "boolean",
+      "title": "Allow Local Profile Import/Export",
+      "description": "When false, JSON import and export buttons are disabled."
+    },
+    "AllowedDomains": {
+      "type": "array",
+      "title": "Allowed Target Domains",
+      "description": "Optional allowlist of hostnames or wildcard patterns (e.g. '*.corp.example') permitted for header rules.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "BlockedDomains": {
+      "type": "array",
+      "title": "Blocked Target Domains",
+      "description": "Hostnames or wildcard patterns where ZeroHeader rules are strictly forbidden (takes precedence over AllowedDomains).",
+      "items": {
+        "type": "string"
+      }
+    },
+    "LockedProfilesJson": {
+      "type": "string",
+      "title": "Locked Corporate Profiles (JSON Array)",
+      "description": "JSON-encoded array of read-only ZeroHeader profile objects pushed by IT."
+    },
+    "EnterpriseLicenseKey": {
+      "type": "string",
+      "title": "Offline Ed25519 License Key (LZH1)",
+      "description": "Optional offline signed LZH1 license key deployed via MDM (never transmitted over the network)."
+    },
+    "OrganizationName": {
+      "type": "string",
+      "title": "Organization Display Name",
+      "description": "Displayed inside ZeroHeader's Enterprise Policy tab."
+    }
+  }
+}

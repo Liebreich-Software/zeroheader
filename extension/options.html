@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroHeader Studio — Zero-Network HTTP Header Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="zh-studio">
+  <div class="zh-shell">
+    <header class="zh-topbar">
+      <div class="zh-brand">
+        <img class="zh-logo" src="icons/icon48.png" alt="ZeroHeader logo" width="32" height="32">
+        <div>
+          <h1 class="zh-brand-title">ZeroHeader Studio</h1>
+          <p class="zh-brand-sub">Zero-Network MV3 Header Studio · Optional Per-Origin Permissions · Offline Ed25519 Licensing</p>
+        </div>
+      </div>
+      <div class="zh-actions-row">
+        <span class="zh-pill zh-pill-green">connect-src 'none'</span>
+        <span class="zh-pill zh-pill-muted" id="studio-plan-pill">Free Core</span>
+        <button class="zh-btn zh-btn-sm" type="button" id="studio-toggle-btn">Pause</button>
+      </div>
+    </header>
+
+    <nav class="zh-tabs" role="tablist" aria-label="ZeroHeader Studio sections">
+      <button class="zh-tab" type="button" role="tab" id="tab-rules" aria-selected="true" aria-controls="panel-rules">Profiles &amp; Rules</button>
+      <button class="zh-tab" type="button" role="tab" id="tab-team" aria-selected="false" aria-controls="panel-team">Team &amp; Encrypted Backup</button>
+      <button class="zh-tab" type="button" role="tab" id="tab-enterprise" aria-selected="false" aria-controls="panel-enterprise">Enterprise Policy &amp; License</button>
+      <button class="zh-tab" type="button" role="tab" id="tab-audit" aria-selected="false" aria-controls="panel-audit">Zero-Network Self-Audit</button>
+    </nav>
+
+    <section id="panel-rules" class="zh-card" role="tabpanel" aria-labelledby="tab-rules">
+      <div class="zh-profile-bar" id="studio-profiles"></div>
+      <div class="zh-actions-row zh-spacer-sm">
+        <input id="new-profile-name" type="text" placeholder="New profile name (e.g. EU API QA)">
+        <button class="zh-btn zh-btn-sm" type="button" id="add-profile-btn">+ Create Profile</button>
+        <button class="zh-btn zh-btn-sm zh-btn-danger" type="button" id="delete-profile-btn">Delete Active Profile</button>
+      </div>
+
+      <h3 class="zh-spacer-top">Add Header Rule</h3>
+      <form id="studio-add-rule-form" class="zh-form-grid-wide">
+        <div class="zh-field">
+          <label for="s-direction">Direction</label>
+          <select id="s-direction">
+            <option value="request">Request</option>
+            <option value="response">Response</option>
+          </select>
+        </div>
+        <div class="zh-field">
+          <label for="s-operation">Action</label>
+          <select id="s-operation">
+            <option value="set">Set</option>
+            <option value="append">Append</option>
+            <option value="remove">Remove</option>
+          </select>
+        </div>
+        <div class="zh-field">
+          <label for="s-name">Header Name</label>
+          <input id="s-name" class="zh-mono" type="text" placeholder="X-Tenant-Env" required>
+        </div>
+        <div class="zh-field">
+          <label for="s-value">Value</label>
+          <input id="s-value" class="zh-mono" type="text" placeholder="staging">
+        </div>
+        <div class="zh-field">
+          <label for="s-filter">URL Filter</label>
+          <input id="s-filter" class="zh-mono" type="text" placeholder="https://api.example.com/*">
+        </div>
+        <button class="zh-btn zh-btn-primary" type="submit" id="s-add-btn">Add Rule</button>
+      </form>
+      <div class="zh-status" id="rules-status" role="status" aria-live="polite"></div>
+
+      <div class="zh-table-wrap zh-spacer-top">
+        <table class="zh-table" aria-label="Header rules table">
+          <thead>
+            <tr>
+              <th>On</th>
+              <th>Type</th>
+              <th>Action</th>
+              <th>Header</th>
+              <th>Value</th>
+              <th>URL Filter</th>
+              <th>Policy</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="studio-rules-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="zh-spacer-top">
+        <h3>URL Filter Live Tester</h3>
+        <div class="zh-actions-row">
+          <input id="url-test-input" class="zh-mono" type="text" placeholder="https://api.example.com/v1/health">
+          <button class="zh-btn zh-btn-sm" type="button" id="url-test-btn">Test Matches</button>
+        </div>
+        <div class="zh-status" id="url-test-output" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="panel-team" class="zh-card zh-hidden" role="tabpanel" aria-labelledby="tab-team">
+      <div class="zh-split">
+        <div>
+          <h2>Plain JSON Profile Backup (Free)</h2>
+          <p class="zh-note">Export or import local header profiles as plain JSON — processed strictly inside browser memory.</p>
+          <div class="zh-actions-row zh-spacer-top">
+            <button class="zh-btn zh-btn-sm zh-btn-primary" type="button" id="export-json-btn">Export JSON</button>
+            <button class="zh-btn zh-btn-sm" type="button" id="import-json-btn">Import JSON</button>
+          </div>
+          <textarea id="json-io-area" class="zh-mono zh-spacer-top" placeholder="Exported or pasted ZeroHeader JSON appears here..."></textarea>
+          <div class="zh-status" id="json-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div>
+          <h2>AES-256-GCM Encrypted Team Bundle (Pro)</h2>
+          <p class="zh-note">Share team profiles via Git, SharePoint, or S3 with zero vendor cloud. PBKDF2-SHA256 (210,000 rounds) + AES-256-GCM via native WebCrypto.</p>
+          <div class="zh-field zh-spacer-top">
+            <label for="bundle-passphrase">Bundle Passphrase (min 8 chars)</label>
+            <input id="bundle-passphrase" type="password" placeholder="Enter strong team passphrase">
+          </div>
+          <div class="zh-actions-row zh-spacer-top">
+            <button class="zh-btn zh-btn-sm zh-btn-primary" type="button" id="seal-bundle-btn">Encrypt &amp; Export</button>
+            <button class="zh-btn zh-btn-sm" type="button" id="open-bundle-btn">Decrypt &amp; Import</button>
+          </div>
+          <textarea id="bundle-io-area" class="zh-mono zh-spacer-top" placeholder="Encrypted LZH_BUNDLE_V1 envelope appears here..."></textarea>
+          <div class="zh-status" id="bundle-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="zh-spacer-top">
+        <h2>HAR Secret Header Redactor (Pro)</h2>
+        <p class="zh-note">Paste a Chrome DevTools HAR file to strip <span class="zh-mono-code">Authorization</span>, <span class="zh-mono-code">Cookie</span>, <span class="zh-mono-code">Set-Cookie</span>, <span class="zh-mono-code">X-API-Key</span>, and custom token headers locally before sharing bug reports.</p>
+        <div class="zh-actions-row zh-spacer-top">
+          <input id="har-extra-headers" class="zh-mono" type="text" placeholder="Optional extra headers (comma-separated, e.g. X-Internal-Token)">
+          <button class="zh-btn zh-btn-sm zh-btn-primary" type="button" id="redact-har-btn">Redact Secrets</button>
+        </div>
+        <textarea id="har-io-area" class="zh-mono zh-spacer-top" placeholder='{"log": {"entries": [...]}}'></textarea>
+        <div class="zh-status" id="har-status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="panel-enterprise" class="zh-card zh-hidden" role="tabpanel" aria-labelledby="tab-enterprise">
+      <div class="zh-split">
+        <div>
+          <h2>Managed GPO / Intune Policy State</h2>
+          <p class="zh-note">Read directly from <span class="zh-mono-code">chrome.storage.managed</span> (Windows ADMX, Intune OMA-URI, macOS .mobileconfig, Linux managed JSON).</p>
+          <div class="zh-kv-grid zh-spacer-top" id="policy-kv-grid"></div>
+          <pre class="zh-pre zh-spacer-top" id="policy-raw-pre"></pre>
+        </div>
+
+        <div>
+          <h2>Offline Ed25519 License (<span class="zh-mono-code">LZH1</span>)</h2>
+          <p class="zh-note">Verified strictly offline using WebCrypto Ed25519 against pinned Liebreich key <span class="zh-mono-code" id="license-kid-label"></span> — zero license server calls.</p>
+          <div class="zh-field zh-spacer-top">
+            <label for="license-key-input">License Key</label>
+            <textarea id="license-key-input" class="zh-mono" placeholder="LZH1.<payload>.<signature>"></textarea>
+          </div>
+          <div class="zh-actions-row zh-spacer-top">
+            <button class="zh-btn zh-btn-sm zh-btn-primary" type="button" id="activate-license-btn">Verify &amp; Save Offline</button>
+            <button class="zh-btn zh-btn-sm" type="button" id="clear-license-btn">Remove Local Key</button>
+          </div>
+          <div class="zh-status" id="license-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-audit" class="zh-card zh-hidden" role="tabpanel" aria-labelledby="tab-audit">
+      <h2>Zero-Network Self-Audit Proof</h2>
+      <p class="zh-note">ZeroHeader enforces <span class="zh-mono-code">connect-src 'none'</span> in Chromium's extension CSP and ships unminified, reproducible source code with zero outbound network APIs.</p>
+      <div class="zh-kv-grid zh-spacer-top" id="audit-kv-grid"></div>
+      <div class="zh-spacer-top">
+        <h3>Active Granted Host Permissions</h3>
+        <pre class="zh-pre" id="audit-origins-pre"></pre>
+        <div class="zh-actions-row zh-spacer-top">
+          <button class="zh-btn zh-btn-sm" type="button" id="audit-refresh-btn">Refresh Permissions</button>
+          <button class="zh-btn zh-btn-sm zh-btn-danger" type="button" id="audit-revoke-all-btn">Revoke All Host Permissions</button>
+        </div>
+        <div class="zh-status" id="audit-status" role="status" aria-live="polite"></div>
+      </div>
+      <div class="zh-spacer-top">
+        <h3>Verify Offline With Enterprise Kit</h3>
+        <pre class="zh-pre">./VERIFY_ZERO_NETWORK.sh zeroheader-chrome-1.0.0.zip
+sha256sum -c SHA256SUMS.txt</pre>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

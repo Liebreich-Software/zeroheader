@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroHeader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="zh-popup">
+  <div class="zh-shell">
+    <header class="zh-topbar">
+      <div class="zh-brand">
+        <img class="zh-logo" src="icons/icon48.png" alt="ZeroHeader logo" width="28" height="28">
+        <div>
+          <h1 class="zh-brand-title">ZeroHeader</h1>
+          <p class="zh-brand-sub" id="popup-subtitle">0 network egress · MV3</p>
+        </div>
+      </div>
+      <div class="zh-actions-row">
+        <button class="zh-btn zh-btn-sm" type="button" id="toggle-global-btn">Pause</button>
+        <button class="zh-btn zh-btn-sm" type="button" id="open-studio-btn">Studio</button>
+      </div>
+    </header>
+
+    <section class="zh-card" aria-label="Profiles and active rules">
+      <div class="zh-profile-bar" id="popup-profiles"></div>
+      <div class="zh-rule-list" id="popup-rules"></div>
+      <div class="zh-status" id="popup-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="zh-card" aria-label="Quick add header rule">
+      <h3>Quick Add Rule</h3>
+      <form id="popup-add-form" class="zh-form-grid">
+        <div class="zh-field">
+          <label for="p-direction">Direction</label>
+          <select id="p-direction">
+            <option value="request">Request</option>
+            <option value="response">Response</option>
+          </select>
+        </div>
+        <div class="zh-field">
+          <label for="p-operation">Action</label>
+          <select id="p-operation">
+            <option value="set">Set</option>
+            <option value="append">Append</option>
+            <option value="remove">Remove</option>
+          </select>
+        </div>
+        <div class="zh-field zh-field-full">
+          <label for="p-name">Header Name</label>
+          <input id="p-name" class="zh-mono" type="text" placeholder="X-Debug-Tenant" required>
+        </div>
+        <div class="zh-field zh-field-full" id="p-value-wrap">
+          <label for="p-value">Header Value</label>
+          <input id="p-value" class="zh-mono" type="text" placeholder="staging-eu">
+        </div>
+        <div class="zh-field zh-field-full">
+          <label for="p-filter">URL Filter (optional)</label>
+          <input id="p-filter" class="zh-mono" type="text" placeholder="https://api.example.com/* or *">
+        </div>
+        <div class="zh-field zh-field-full">
+          <button class="zh-btn zh-btn-primary" type="submit" id="p-add-btn">Add Rule</button>
+        </div>
+      </form>
+      <div class="zh-actions-row zh-spacer-top">
+        <button class="zh-btn zh-btn-sm" type="button" id="grant-origin-btn">Grant Origin Access</button>
+        <button class="zh-btn zh-btn-sm" type="button" id="open-sidepanel-btn">Side Panel</button>
+      </div>
+      <div class="zh-seal-strip">
+        <span class="zh-pill zh-pill-green">connect-src 'none'</span>
+        <span id="popup-perm-summary">Optional per-origin access</span>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

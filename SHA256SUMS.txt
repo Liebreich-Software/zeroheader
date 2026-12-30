@@ -1,0 +1,2 @@
+a9e2a2c63509f741cff8f6ea2e880b57eff54fc8f9d2cf05c14ce18b15ed78db  zeroheader-chrome-1.0.0.zip
+b9a57acb85937a6a930d49964dd91579cbaa8a8e5ffcf068fa4204ab0347e88a  zeroheader-edge-1.0.0.zip
