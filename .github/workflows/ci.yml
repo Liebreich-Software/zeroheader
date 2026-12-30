@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-and-zero-network-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Reproducible Chrome & Edge MV3 build
+        run: python3 build.py
+
+      - name: Verify deterministic SHA256SUMS parity
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c ../SHA256SUMS.txt)
+
+      - name: Run core unit tests
+        run: node --test tests/test_core.mjs
+
+      - name: Zero-Network MV3 Audit (Chrome & Edge archives)
+        run: |
+          set -euo pipefail
+          bash VERIFY_ZERO_NETWORK.sh dist/zeroheader-chrome-1.0.0.zip
+          bash VERIFY_ZERO_NETWORK.sh dist/zeroheader-edge-1.0.0.zip
