@@ -36,3 +36,16 @@ node --test tests/test_core.mjs
 - **Publisher & Verification Hub:** [https://liebreichsoftware.com/verify/](https://liebreichsoftware.com/verify/)
 - **Pricing & Instant Checkout:** [https://liebreichsoftware.com/pricing/](https://liebreichsoftware.com/pricing/)
 - **Privacy Policy:** [https://liebreichsoftware.com/privacy.html](https://liebreichsoftware.com/privacy.html)
+
+---
+
+## Enterprise Security, Zero-Egress Trust Pack & B2B Partner Kit
+
+- **Security & Disclosure Policy:** [SECURITY.md](SECURITY.md) (`support@liebreichsoftware.com` · `<= 24h` acknowledgment / `<= 72h` triage SLA)
+- **Art. 28 GDPR AVV & Zero-Egress Security Pack (PDF):** [liebreich-zero-egress-security-avv-2027.pdf](https://liebreichsoftware.com/assets/docs/liebreich-zero-egress-security-avv-2027.pdf)
+- **Enterprise CAIQ-Lite v4.0.3 Security Questionnaire (PDF):** [liebreich-enterprise-caiq-lite-2027.pdf](https://liebreichsoftware.com/assets/docs/liebreich-enterprise-caiq-lite-2027.pdf)
+- **CycloneDX 1.5 Portfolio SBOM Index (JSON):** [liebreich-sbom-index-2027.json](https://liebreichsoftware.com/assets/docs/liebreich-sbom-index-2027.json)
+- **B2B2B Agency, Steuerberater & ERP White-Label Partner Kit (PDF):** [liebreich-b2b2b-agency-api-partner-kit-2027.pdf](https://liebreichsoftware.com/assets/docs/liebreich-b2b2b-agency-api-partner-kit-2027.pdf)
+- **Trust Center & Pricing:** [liebreichsoftware.com/trust/](https://liebreichsoftware.com/trust/) · [liebreichsoftware.com/pricing/](https://liebreichsoftware.com/pricing/)
+
+© 2027 Liebreich Software. All rights reserved.
